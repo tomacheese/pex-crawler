@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import { writeJsonAtomicSync } from '@book000/node-utils'
 
 /**
  * 通知済み案件の状態(案件パス → ステータス)をファイルに永続化するクラス。
@@ -51,8 +52,6 @@ export class Notified {
    * 不完全なファイルが最終パスに残らない。
    */
   public save(): void {
-    const tmpPath = `${this.path}.tmp`
-    fs.writeFileSync(tmpPath, JSON.stringify(this.notified, null, 2))
-    fs.renameSync(tmpPath, this.path)
+    writeJsonAtomicSync(this.path, this.notified, { indent: 2 })
   }
 }

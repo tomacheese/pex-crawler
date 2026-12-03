@@ -21,8 +21,7 @@ describe('Notified', () => {
     notified.setNotified('/item1', '受付中')
     notified.save()
 
-    expect(fs.existsSync(filePath)).toBe(true)
-    expect(fs.existsSync(`${filePath}.tmp`)).toBe(false)
+    expect(fs.readdirSync(dir)).toEqual(['notified.json'])
   })
 
   it('save した内容を新しいインスタンスで読み込める', () => {
