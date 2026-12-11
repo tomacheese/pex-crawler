@@ -52,7 +52,10 @@ pnpm install
 ## 使用方法
 
 ```bash
-# 実行
+# ビルド（dist/ にコンパイル済みの JavaScript を出力）
+pnpm build
+
+# 実行（ビルド済みの dist/main.js を node で実行）
 pnpm start
 
 # 開発モード（ファイル変更を監視）
@@ -64,6 +67,8 @@ pnpm dev
 ```bash
 docker compose up -d
 ```
+
+イメージはビルド時に TypeScript をコンパイルし、コンパイル済みの JavaScript を `node` で実行します。
 
 ## ライセンス
 
