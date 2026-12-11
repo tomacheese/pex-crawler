@@ -20,19 +20,22 @@
     "test": "jest --runInBand --passWithNoTests --detectOpenHandles --forceExit",
     "fix": "run-s fix:prettier fix:eslint",
     "lint": "run-p lint:prettier lint:eslint lint:tsc",
-    "start": "tsx ./src/main.ts",
+    "start": "node dist/main.js",
     "dev": "tsx watch ./src/main.ts",
     "fix:eslint": "eslint . -c eslint.config.mjs --fix",
     "lint:eslint": "eslint . -c eslint.config.mjs",
     "lint:prettier": "prettier --check src",
-    "generate-schema": "typescript-json-schema --required --esModuleInterop src/config.ts Config -o schema/Configuration.json"
+    "generate-schema": "typescript-json-schema --required --esModuleInterop src/config.ts Config -o schema/Configuration.json",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@book000/node-utils": "1.27.11",
+    "cheerio": "1.2.0"
   },
   "devDependencies": {
     "@book000/eslint-config": "1.18.13",
-    "@book000/node-utils": "1.27.11",
     "@types/jest": "30.0.0",
     "@types/node": "26.6.11",
-    "cheerio": "1.2.0",
     "eslint": "10.16.0",
     "jest": "30.5.2",
     "jest-expect-message": "1.1.3",

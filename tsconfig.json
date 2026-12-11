@@ -1,8 +1,7 @@
 {
   "compilerOptions": {
     "target": "es2020",
-    "module": "es2015",
-    "moduleResolution": "bundler",
+    "module": "nodenext",
     "lib": ["ESNext", "esnext.AsyncIterable", "DOM"],
     "rootDir": "./src",
     "outDir": "./dist",
@@ -23,10 +22,7 @@
     "noFallthroughCasesInSwitch": true,
     "experimentalDecorators": true,
     "newLine": "LF",
-    "types": ["node", "jest"],
-    "paths": {
-      "@/*": ["./src/*"]
-    }
+    "types": ["node", "jest"]
   },
   "include": ["src/**/*"]
 }
